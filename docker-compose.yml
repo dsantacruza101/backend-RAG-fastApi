@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  db:
+    image: pgvector/pgvector:pg16 # Imagen oficial con soporte para vectores
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: daniel_admin
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: rag_database
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
