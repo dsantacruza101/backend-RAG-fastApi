@@ -2,8 +2,24 @@ from fastapi import FastAPI, HTTPException
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.services.ai_service import AIService
 from app.services.ingest_service import IngestService # Asumiendo que creaste este
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Internal Documentation AI Assistant")
+
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Inicializamos los servicios
 ai_service = AIService()
